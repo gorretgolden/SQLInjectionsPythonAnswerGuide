@@ -1,8 +1,8 @@
 # =============================================================
 # Task 2 - queries.py
-# Practise SELECT, UPDATE queries on the Nyondo Stock database
+# Practice SELECT, UPDATE queries on the Nyondo Stock database
 # Run after setup.py
-# Command: python3 queries.py
+# Command: python3 queries.py or python queries.py
 # =============================================================
 
 import sqlite3
@@ -27,6 +27,7 @@ print("=" * 55)
 # ------------------------------------------------------------------
 print("\n--- Query A: All products ---")
 rows = conn.execute('SELECT * FROM products').fetchall()
+print(type(rows))  # rows is a list of Row objects
 for r in rows:
     print(f"  [{r['id']}] {r['name']}")
 print(f"  Total: {len(rows)} products returned")
